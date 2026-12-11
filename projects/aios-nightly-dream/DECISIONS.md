@@ -49,3 +49,9 @@ Adopt Hot→Cold consolidation, cheap triage before deep synthesis, fingerprint 
 ## D-012 — Scheduled recovery and evidence
 
 Desktop Commander connectivity and Browser Agent relay readiness are independent. Test the Supabase relay and current command before declaring the browser unavailable. Persist raw triage dimensions and fingerprints using canonical 0.30/0.25/0.15/0.15/0.15 weights. Fresh query embeddings and explicit completed-cycle + RESULT records are required; stored document vectors and PROGRESS summaries are insufficient.
+
+## D-013 — Native AI execution and OSS embeddings (2026-12-11)
+
+Native ChatGPT Dot/Work replaces external AI execution/coordination API dependence. Existing scheduled Work remains the recurring entrypoint; do not create another task. Deterministic compatibility APIs and authenticated GitHub/Supabase operations remain distinct from AI inference.
+
+The canonical embedding runtime is `ai-os-memory/scripts/oss_embedding.py`: revision-pinned multilingual E5-small ONNX Q8, native 384 dimensions, with identical document/query model identity and explicit E5 passage/query prefixes. GitHub Actions generates document vectors; Context uses the identical runtime for query vectors. Require complete model-tagged coverage and fresh-query hybrid evidence. No commercial embedding API, OpenAI key, or PC indexer is required.

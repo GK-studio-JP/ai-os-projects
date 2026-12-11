@@ -12,7 +12,7 @@ At the end of each day, collect the day's canonical AIOS work across tasks, eval
 
 ## Execution model
 
-The scheduled Work/ChatGPT turn is the recurring AIOS entrypoint. On every run it reads task #66 plus this runbook and `DREAM_CONTRACT.md`, then executes the cycle through connected AIOS integrations.
+Native ChatGPT Dot/Work is the normal AI execution and coordination route; the existing scheduled Work/ChatGPT turn remains the recurring AIOS entrypoint. No external AI execution API or additional scheduler is required. On every run it reads task #66 plus this runbook and `DREAM_CONTRACT.md`, then executes the cycle through connected AIOS integrations.
 
 AIOS is the executor and canonical authority boundary:
 
@@ -123,10 +123,12 @@ GitHub Actions is the sole projection writer; PC Memory Indexer is retired. Foll
 1. Read current Global Memory main SHA and projection state.
 2. Reuse the main-push workflow `reindex-memory.yml` for that SHA; check actual writer jobs, not validation alone. If no matching successful or active writer run exists, dispatch the existing incremental workflow on main once. Explicit full rebuild is only for cases that require it.
 3. Observe the same run through terminal success, including exact/FTS refresh, incremental missing-vector fill, lexical regression, fresh-query semantic verification. PR runs validate only.
-4. Independently confirm Supabase source SHA equals current GitHub main, complete embedding coverage and exact/semantic retrieval. Fresh query embeddings must be 1536-dimensional; stored document vectors are not evidence.
+4. Independently confirm Supabase source SHA equals current GitHub main, complete embedding coverage and exact/semantic retrieval. Fresh query embeddings must use the canonical 384-dimensional OSS model; stored document vectors are not evidence.
 5. If main changes, verify the current SHA. On failure, billing restriction or unavailable dispatch, preserve PROGRESS/HANDOFF; never switch to a PC writer.
 
 For a required manual dispatch when structured dispatch is unavailable, read the current browser-agent instructions and operations runbook; check canonical Supabase relay heartbeat/state and issue a unique listPages command, starting once only if needed. Use the existing authenticated GitHub UI for the workflow on main with incremental or explicit full mode; observe before and after each action, verify the run via GitHub and never duplicate an active run. No credential workarounds. This exception is separate from Gemini evaluation and does not authorize browser orchestration.
+
+The canonical embedding runtime is `ai-os-memory/scripts/oss_embedding.py`: revision-pinned multilingual E5-small ONNX Q8, native 384 dimensions, with identical document/query model identity and explicit E5 passage/query prefixes. GitHub Actions generates document vectors; Context uses the identical runtime for query vectors. Require complete model-tagged coverage and fresh-query hybrid evidence. No commercial embedding API, OpenAI key, or PC indexer is required.
 
 Use precise status language: Global Memory registered, FTS indexed, Vectorized, Hybrid verified.
 

@@ -72,3 +72,11 @@ Root cause: Desktop Commander was offline, but the GCP Browser Agent relay was r
 - Historical Gemini scores were equal-normalized and raw dimensions/fingerprints were not persisted. Six candidates remain deferred: four incomplete and two with unverifiable prior evaluator evidence. Future evaluation must use canonical weights and persist raw dimensions/fingerprint/version. No new knowledge was promoted by the repair.
 
 For future scheduled turns, use the amended main runbook/contract: structured operations first, relay-first availability, only bounded approved rebuild dispatch UI fallback, evidence-preserving weighted triage, and explicit completed record + RESULT + Run closure + owned RELEASE. This interactive repair proves the actual recovery path; the next scheduled invocation still needs to demonstrate execution of the amended instructions unattended.
+
+## 2026-12-11 — Current model and execution route
+
+Native Dot/Work is the normal execution route; keep the existing scheduled task and its current enabled/paused state. The historical 1536-dimensional OpenAI evidence above is not the current acceptance standard.
+
+The canonical embedding runtime is `ai-os-memory/scripts/oss_embedding.py`: revision-pinned multilingual E5-small ONNX Q8, native 384 dimensions, with identical document/query model identity and explicit E5 passage/query prefixes. GitHub Actions generates document vectors; Context uses the identical runtime for query vectors. Require complete model-tagged coverage and fresh-query hybrid evidence. No commercial embedding API, OpenAI key, or PC indexer is required.
+
+Implementation: `ai-os-memory#30`, `ai-os-context#11`. Require current main writer success and independent Supabase coverage verification before declaring hybrid retrieval verified. This migration does not complete a Dream cycle or advance its watermark.
