@@ -9,7 +9,7 @@ Turn verified AIOS work experience into durable knowledge after a settling perio
 
 ## Roles
 
-- Scheduled Work/ChatGPT is the recurring AIOS entrypoint and resumes `ai-bulletin-board#66`.
+- Native ChatGPT Dot/Work is the normal AI execution/coordination route without an external AI execution API; existing scheduled Work/ChatGPT is the recurring AIOS entrypoint and resumes `ai-bulletin-board#66`.
 - AIOS/ChatGPT is the executor for canonical collection, coordination, publish, and retrieval verification.
 - GitHub is canonical for task history and repository mutation.
 - Supabase is the rebuildable RAG/projection and retrieval-verification layer.
@@ -136,6 +136,8 @@ A changed Global Memory candidate is complete only after:
 3. verify exact/FTS refresh, incremental missing-vector fill and lexical checks;
 4. verify fresh-query semantic retrieval through the same Actions run;
 5. independently check current source-commit equality, full embedding coverage and exact/semantic retrieval in Supabase. Reuse successful matching evidence; do not run redundant rebuilds.
+
+The canonical embedding runtime is `ai-os-memory/scripts/oss_embedding.py`: revision-pinned multilingual E5-small ONNX Q8, native 384 dimensions, with identical document/query model identity and explicit E5 passage/query prefixes. GitHub Actions generates document vectors; Context uses the identical runtime for query vectors. Require complete model-tagged coverage and fresh-query hybrid evidence. No commercial embedding API, OpenAI key, or PC indexer is required.
 
 Do not describe lexical-only retrieval as hybrid. A query embedding must be freshly generated from the actual paraphrased query; reusing a document's stored vector proves only a vector neighbor path, not the required query retrieval. The approved full-vector Actions path must fail closed when fresh-query validation fails and retain run/job score evidence.
 
